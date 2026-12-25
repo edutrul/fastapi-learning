@@ -49,3 +49,30 @@ Content-Type: application/json
   "content": "Now with PUT",
   "author": {"name": "Eduardo", "email": "eduardo@example.com"}
 }
+
+### 7. PATCH only the title: content and author stay the same (run 1 first) -> 200
+PATCH http://127.0.0.1:8001/documents/1
+Content-Type: application/json
+
+{"title": "Only the title changed"}
+
+### 8. It was saved -> 200
+GET http://127.0.0.1:8001/documents
+
+### 9. PATCH also validates: title too short -> 422
+PATCH http://127.0.0.1:8001/documents/1
+Content-Type: application/json
+
+{"title": "Hi"}
+
+### 10. null is not a valid title -> 422
+PATCH http://127.0.0.1:8001/documents/1
+Content-Type: application/json
+
+{"title": null}
+
+### 11. PATCH a document that does not exist -> 404
+PATCH http://127.0.0.1:8001/documents/999
+Content-Type: application/json
+
+{"title": "Nobody home"}
