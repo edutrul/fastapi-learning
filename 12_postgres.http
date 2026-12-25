@@ -1,0 +1,20 @@
+### 1. Create (restart the server later: it is still there!) -> 201
+POST http://127.0.0.1:8001/documents
+Content-Type: application/json
+
+{"title": "Saved in PostgreSQL"}
+
+### 2. SQL injection attempt: it is saved as normal text -> 201
+POST http://127.0.0.1:8001/documents
+Content-Type: application/json
+
+{"title": "'); DROP TABLE documents; --"}
+
+### 3. List -> 200
+GET http://127.0.0.1:8001/documents
+
+### 4. Does not exist -> 404
+GET http://127.0.0.1:8001/documents/999999
+
+### 5. Pool status -> 200
+GET http://127.0.0.1:8001/pool

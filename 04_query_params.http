@@ -1,0 +1,20 @@
+### 1. First page (uses the defaults) -> 200
+GET http://127.0.0.1:8001/documents
+
+### 2. Second page -> 200
+GET http://127.0.0.1:8001/documents?skip=2&limit=2
+
+### 3. Limit too big -> 422
+GET http://127.0.0.1:8001/documents?limit=500
+
+### 4. Search -> 200
+GET http://127.0.0.1:8001/search?q=guide
+
+### 5. Search with a bool -> 200
+GET http://127.0.0.1:8001/search?q=notes&published=true
+
+### 6. Search with repeated tags -> 200
+GET http://127.0.0.1:8001/search?q=guide&tag=python&tag=api
+
+### 7. Missing q -> 422
+GET http://127.0.0.1:8001/search

@@ -1,0 +1,51 @@
+### 1. Valid document -> 200
+POST http://127.0.0.1:8001/documents
+Content-Type: application/json
+
+{
+  "title": "My first doc",
+  "content": "Learning Pydantic",
+  "author": {"name": "Eduardo", "email": "eduardo@example.com"}
+}
+
+### 2. Title too short -> 422
+POST http://127.0.0.1:8001/documents
+Content-Type: application/json
+
+{
+  "title": "Hi",
+  "content": "Learning Pydantic",
+  "author": {"name": "Eduardo", "email": "eduardo@example.com"}
+}
+
+### 3. No content -> 422
+POST http://127.0.0.1:8001/documents
+Content-Type: application/json
+
+{
+  "title": "My first doc",
+  "author": {"name": "Eduardo", "email": "eduardo@example.com"}
+}
+
+### 4. Author without email -> 422
+POST http://127.0.0.1:8001/documents
+Content-Type: application/json
+
+{
+  "title": "My first doc",
+  "content": "Learning Pydantic",
+  "author": {"name": "Eduardo"}
+}
+
+### 5. List the documents -> 200
+GET http://127.0.0.1:8001/documents
+
+### 6. Path + query + body -> 200
+PUT http://127.0.0.1:8001/documents/1?notify=true
+Content-Type: application/json
+
+{
+  "title": "Updated doc",
+  "content": "Now with PUT",
+  "author": {"name": "Eduardo", "email": "eduardo@example.com"}
+}

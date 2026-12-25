@@ -1,0 +1,13 @@
+### 1. Look at the X-Request-ID response header -> 200
+GET http://127.0.0.1:8001/hello
+
+### 2. Allowed origin: has access-control-allow-origin -> 200
+GET http://127.0.0.1:8001/hello
+Origin: http://localhost:3000
+
+### 3. Other origin: that header is missing -> 200
+GET http://127.0.0.1:8001/hello
+Origin: http://example.com
+
+### 4. Middleware also runs for a 404 -> 404
+GET http://127.0.0.1:8001/nothing-here

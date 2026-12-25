@@ -1,0 +1,20 @@
+### 1. Fixed route -> 200
+GET http://127.0.0.1:8001/documents/latest
+
+### 2. Valid id -> 200
+GET http://127.0.0.1:8001/documents/5
+
+### 3. Not a number -> 422
+GET http://127.0.0.1:8001/documents/abc
+
+### 4. Smaller than 1 -> 422
+GET http://127.0.0.1:8001/documents/0
+
+### 5. Valid category -> 200
+GET http://127.0.0.1:8001/categories/legal
+
+### 6. Unknown category -> 422
+GET http://127.0.0.1:8001/categories/sports
+
+### 7. Value with slashes -> 200
+GET http://127.0.0.1:8001/files/contracts/2026/december.pdf

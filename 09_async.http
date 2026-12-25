@@ -1,0 +1,14 @@
+### 1. About 3 seconds -> 200
+GET http://127.0.0.1:8001/sequential
+
+### 2. About 1 second -> 200
+GET http://127.0.0.1:8001/concurrent
+
+### 3. Run this and quickly run 5: ping answers right away -> 200
+GET http://127.0.0.1:8001/blocking-ok
+
+### 4. Run this and quickly run 5: ping has to wait -> 200
+GET http://127.0.0.1:8001/blocking-bad
+
+### 5. Ping -> 200
+GET http://127.0.0.1:8001/ping

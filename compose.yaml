@@ -1,0 +1,23 @@
+# PostgreSQL for levels 12 and 13. Local learning only: don't reuse this password.
+# Start:  docker compose up -d --wait
+# Stop:   docker compose down        (add -v to also delete the data)
+name: fastapi-learning
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg17
+    environment:
+      POSTGRES_USER: learning
+      POSTGRES_PASSWORD: learning
+      POSTGRES_DB: learning
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U learning"]
+      interval: 2s
+      retries: 15
+
+volumes:
+  db-data:

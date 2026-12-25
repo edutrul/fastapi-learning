@@ -1,0 +1,5 @@
+### 1. Uses the model that was loaded at startup -> 200
+GET http://127.0.0.1:8001/predict?text=Is%20this%20FastAPI%3F
+
+### 2. Same model, it is not loaded again -> 200
+GET http://127.0.0.1:8001/predict?text=This%20is%20FastAPI

@@ -1,0 +1,29 @@
+### 1. Exists -> 200
+GET http://127.0.0.1:8001/documents/1
+
+### 2. Does not exist -> 404
+GET http://127.0.0.1:8001/documents/999
+
+### 3. Create -> 201
+POST http://127.0.0.1:8001/documents
+Content-Type: application/json
+
+{"title": "  Second doc  "}
+
+### 4. Same title again -> 409
+POST http://127.0.0.1:8001/documents
+Content-Type: application/json
+
+{"title": "Second doc"}
+
+### 5. Blank title (our own validator) -> 422
+POST http://127.0.0.1:8001/documents
+Content-Type: application/json
+
+{"title": "   "}
+
+### 6. Locked document (our own exception) -> 423
+DELETE http://127.0.0.1:8001/documents/1
+
+### 7. Delete the second one -> 204
+DELETE http://127.0.0.1:8001/documents/2

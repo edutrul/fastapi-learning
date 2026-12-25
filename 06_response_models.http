@@ -1,0 +1,17 @@
+### 1. Create a user: the password is not in the response -> 201
+POST http://127.0.0.1:8001/users
+Content-Type: application/json
+
+{"username": "eduardo", "password": "demo-only", "bio": "Learning FastAPI"}
+
+### 2. Create a user without bio -> 201
+POST http://127.0.0.1:8001/users
+Content-Type: application/json
+
+{"username": "luis", "password": "demo-only"}
+
+### 3. List users: luis has no bio field -> 200
+GET http://127.0.0.1:8001/users
+
+### 4. Delete all: empty response -> 204
+DELETE http://127.0.0.1:8001/users

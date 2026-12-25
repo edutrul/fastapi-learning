@@ -1,0 +1,23 @@
+### 1. Shared pagination -> 200
+GET http://127.0.0.1:8001/documents?skip=5&limit=20
+
+### 2. Same dependency, other endpoint -> 200
+GET http://127.0.0.1:8001/authors
+
+### 3. No user -> 401
+GET http://127.0.0.1:8001/me
+
+### 4. With user -> 200
+GET http://127.0.0.1:8001/me
+X-User: luis
+
+### 5. Not an admin -> 403
+GET http://127.0.0.1:8001/admin
+X-User: luis
+
+### 6. Admin -> 200
+GET http://127.0.0.1:8001/admin
+X-User: admin
+
+### 7. yield: look at the Run panel (open, using, close) -> 200
+GET http://127.0.0.1:8001/db
