@@ -29,6 +29,11 @@ def create_user(user: UserCreate):
     new_user = {"id": len(users) + 1, **user.model_dump()}
     users.append(new_user)
     print(f"{list(new_user)=}")  # password is here, but not in the response
+
+    # We return a dict and FastAPI turns it into UserPublic. This does the same by hand:
+    #     return UserPublic(**new_user)
+    # Both give an error if the data is wrong (for example, no username).
+    # The benefit of doing it by hand: PyCharm knows the type and can help you.
     return new_user
 
 
