@@ -1,0 +1,20 @@
+### 1. Create -> 201
+POST http://127.0.0.1:8001/documents
+Content-Type: application/json
+
+{"title": "Modular doc"}
+
+### 2. Same title: the service says no, the router turns it into HTTP -> 409
+POST http://127.0.0.1:8001/documents
+Content-Type: application/json
+
+{"title": "modular DOC"}
+
+### 3. List -> 200
+GET http://127.0.0.1:8001/documents
+
+### 4. Get one -> 200
+GET http://127.0.0.1:8001/documents/1
+
+### 5. Does not exist -> 404
+GET http://127.0.0.1:8001/documents/999

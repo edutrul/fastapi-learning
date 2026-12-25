@@ -1,0 +1,8 @@
+### 1. Plain text, word by word -> 200
+GET http://127.0.0.1:8001/stream
+
+### 2. Server-Sent Events -> 200
+GET http://127.0.0.1:8001/events
+
+### 3. The web page (better in the browser) -> 200
+GET http://127.0.0.1:8001/

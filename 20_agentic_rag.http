@@ -1,0 +1,29 @@
+### 1. Is it alive? -> 200
+GET http://127.0.0.1:8001/health
+
+### 2. No API key -> 401
+POST http://127.0.0.1:8001/ask
+Content-Type: application/json
+
+{"question": "How many vacation days do I get?"}
+
+### 3. Found in the first search -> 200
+POST http://127.0.0.1:8001/ask
+Content-Type: application/json
+X-API-Key: dev-key
+
+{"question": "How many vacation days do I get?"}
+
+### 4. "holidays" is not in the documents: it rewrites and searches again -> 200
+POST http://127.0.0.1:8001/ask
+Content-Type: application/json
+X-API-Key: dev-key
+
+{"question": "How many holidays do I get?"}
+
+### 5. Not in the documents: it does not invent an answer -> 200
+POST http://127.0.0.1:8001/ask
+Content-Type: application/json
+X-API-Key: dev-key
+
+{"question": "What is the capital of France?"}

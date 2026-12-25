@@ -1,0 +1,40 @@
+### 1. No token -> 401
+GET http://127.0.0.1:8001/me
+
+### 2. Wrong password -> 401
+POST http://127.0.0.1:8001/token
+Content-Type: application/x-www-form-urlencoded
+
+username=luis&password=wrong
+
+### 3. Login as luis: PyCharm saves the token for the next requests -> 200
+POST http://127.0.0.1:8001/token
+Content-Type: application/x-www-form-urlencoded
+
+username=luis&password=demo-only
+
+> {% client.global.set("luis_token", response.body.access_token) %}
+
+### 4. Who am I? -> 200
+GET http://127.0.0.1:8001/me
+Authorization: Bearer {{luis_token}}
+
+### 5. luis is not an admin -> 403
+GET http://127.0.0.1:8001/admin
+Authorization: Bearer {{luis_token}}
+
+### 6. Login as ana -> 200
+POST http://127.0.0.1:8001/token
+Content-Type: application/x-www-form-urlencoded
+
+username=ana&password=demo-only
+
+> {% client.global.set("ana_token", response.body.access_token) %}
+
+### 7. ana is an admin -> 200
+GET http://127.0.0.1:8001/admin
+Authorization: Bearer {{ana_token}}
+
+### 8. Fake token -> 401
+GET http://127.0.0.1:8001/me
+Authorization: Bearer not-a-real-token

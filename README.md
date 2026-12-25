@@ -1,6 +1,6 @@
 # FastAPI Learning
 
-Small, complete FastAPI examples, one topic per file. Work in progress: levels 14 to 20 are coming.
+Small, complete FastAPI examples, one topic per file. No AI API key needed.
 
 ## Run a level
 
@@ -36,3 +36,19 @@ Levels 12 and 13 need PostgreSQL: `docker compose up -d --wait`
 | 11 | Middleware | `11_middleware.py` |
 | 12 | PostgreSQL and connection pooling | `12_postgres.py` |
 | 13 | Migrations with Alembic | [`13_alembic/`](13_alembic/README.md) |
+| 14 | Authentication and authorization | `14_auth.py` |
+| 15 | Background tasks | `15_background_tasks.py` |
+| 16 | Streaming and Server-Sent Events | `16_streaming_sse.py` |
+| 17 | Testing with pytest and HTTPX | `17_testing.py` |
+| 18 | Modular architecture | `18_modular/` |
+| 19 | LangGraph | `19_langgraph.py` |
+| 20 | Agentic RAG API | `20_agentic_rag.py` |
+
+Two levels run differently:
+
+```bash
+uv run pytest 17_testing.py -v
+uv run uvicorn app.main:app --app-dir 18_modular --reload --port 8001
+```
+
+Users, passwords and keys in these files are demo values for your own computer only.

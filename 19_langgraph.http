@@ -1,0 +1,20 @@
+### 1. Goes to answer_math -> 200
+POST http://127.0.0.1:8001/ask
+Content-Type: application/json
+
+{"question": "How much is 20 plus 22"}
+
+### 2. Goes to answer_general -> 200
+POST http://127.0.0.1:8001/ask
+Content-Type: application/json
+
+{"question": "What is FastAPI?"}
+
+### 3. See each node as it finishes -> 200
+POST http://127.0.0.1:8001/ask/stream
+Content-Type: application/json
+
+{"question": "How much is 1 plus 2"}
+
+### 4. The graph as a Mermaid drawing -> 200
+GET http://127.0.0.1:8001/graph
