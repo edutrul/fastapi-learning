@@ -28,6 +28,8 @@ def get_authors(page: Pagination):
 # 2. A dependency can need another one: require_admin -> get_user
 # X-User is only a demo: anyone can write any name. Real login is in level 14.
 def get_user(x_user: Annotated[str | None, Header()] = None) -> str:
+    print("type(x_user)", type(x_user))
+    print("x_user", x_user)
     if x_user is None:
         raise HTTPException(status_code=401, detail="Send the X-User header")
     return x_user

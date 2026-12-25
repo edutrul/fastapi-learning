@@ -1,0 +1,30 @@
+### 1. No user: stops in get_user -> 401
+GET http://127.0.0.1:8001/documents/1
+
+### 2. Does not exist: stops in get_my_document -> 404
+GET http://127.0.0.1:8001/documents/99
+X-User: luis
+
+### 3. Ana's document: stops in get_my_document -> 403
+GET http://127.0.0.1:8001/documents/2
+X-User: luis
+
+### 4. Luis's document: everything passes -> 200
+GET http://127.0.0.1:8001/documents/1
+X-User: luis
+
+### 5. Publish it -> 200
+POST http://127.0.0.1:8001/documents/1/publish
+X-User: luis
+
+### 6. Luis cannot delete Ana's document -> 403
+DELETE http://127.0.0.1:8001/documents/2
+X-User: luis
+
+### 7. Luis deletes his own -> 204
+DELETE http://127.0.0.1:8001/documents/1
+X-User: luis
+
+### 8. It is gone -> 404
+GET http://127.0.0.1:8001/documents/1
+X-User: luis

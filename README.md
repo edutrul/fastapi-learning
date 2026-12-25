@@ -30,7 +30,7 @@ Levels 12 and 13 need PostgreSQL: `docker compose up -d --wait`
 | 05 | Request body and Pydantic | `05_pydantic.py` |
 | 06 | Response models | `06_response_models.py` |
 | 07 | Validation and error handling | `07_errors.py` |
-| 08 | Dependency injection | `08_depends.py` |
+| 08 | Dependency injection | `08_depends.py`, `08_depends_v2.py` |
 | 09 | Async/await and concurrency | `09_async.py` |
 | 10 | Lifespan | `10_lifespan.py` |
 | 11 | Middleware | `11_middleware.py` |
