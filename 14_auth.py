@@ -33,6 +33,9 @@ users = {
 }
 
 
+# Empty Depends() is a shortcut: FastAPI calls the class on its left. Same as
+# Annotated[OAuth2PasswordRequestForm, Depends(OAuth2PasswordRequestForm)]
+# It reads username and password from the form. Only use it empty with a class.
 @app.post("/token")
 def login(form: Annotated[OAuth2PasswordRequestForm, Depends()]):
     user = users.get(form.username)
@@ -46,11 +49,15 @@ def login(form: Annotated[OAuth2PasswordRequestForm, Depends()]):
     return {"access_token": token, "token_type": "bearer"}
 
 
-# Reads the token from the Authorization header. No token -> 401
+# On each request: reads the token from the Authorization header.
+# No token -> 401 "Not authenticated" (FastAPI raises it, not our code).
+# tokenUrl is only for the Authorize button in /docs: it must match @app.post("/token").
+# It never calls /token by itself.
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
 
 
 # Authentication: 401 = "I don't know who you are"
+# With only `token: str`, FastAPI would look for it in the URL: /me?token=...
 def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]) -> dict:
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
