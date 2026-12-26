@@ -11,49 +11,49 @@ from .service import DocumentService
 
 router = APIRouter(prefix="/documents", tags=["documents"])
 
-repository = DocumentRepository()
+document_repository = DocumentRepository()
 
 
 # A dependency that needs another one: FastAPI creates the authors service first
-def get_document_service(authors: AuthorServiceDep) -> DocumentService:
-    return DocumentService(repository, authors)
+def get_document_service(author_service: AuthorServiceDep) -> DocumentService:
+    return DocumentService(document_repository, author_service)
 
 
 DocumentServiceDep = Annotated[DocumentService, Depends(get_document_service)]
 
 
 @router.post("", status_code=201)
-def create_document(data: DocumentCreate, service: DocumentServiceDep) -> Document:
-    return service.create(data)
+def create_document(data: DocumentCreate, document_service: DocumentServiceDep) -> Document:
+    return document_service.create(data)
 
 
 @router.get("")
-def get_documents(service: DocumentServiceDep) -> list[Document]:
-    return service.get_all()
+def get_documents(document_service: DocumentServiceDep) -> list[Document]:
+    return document_service.get_all()
 
 
 @router.get("/{doc_id}")
-def get_document(doc_id: int, service: DocumentServiceDep) -> Document:
-    return service.get(doc_id)
+def get_document(doc_id: int, document_service: DocumentServiceDep) -> Document:
+    return document_service.get(doc_id)
 
 
 # PUT replaces the whole document
 @router.put("/{doc_id}")
 def replace_document(
-    doc_id: int, data: DocumentCreate, service: DocumentServiceDep
+    doc_id: int, data: DocumentCreate, document_service: DocumentServiceDep
 ) -> Document:
-    return service.replace(doc_id, data)
+    return document_service.replace(doc_id, data)
 
 
 # PATCH changes only the fields you send
 @router.patch("/{doc_id}")
 def update_document(
-    doc_id: int, data: DocumentUpdate, service: DocumentServiceDep
+    doc_id: int, data: DocumentUpdate, document_service: DocumentServiceDep
 ) -> Document:
-    return service.update(doc_id, data)
+    return document_service.update(doc_id, data)
 
 
 # 204 = done, and there is nothing to return
 @router.delete("/{doc_id}", status_code=204)
-def delete_document(doc_id: int, service: DocumentServiceDep) -> None:
-    service.delete(doc_id)
+def delete_document(doc_id: int, document_service: DocumentServiceDep) -> None:
+    document_service.delete(doc_id)

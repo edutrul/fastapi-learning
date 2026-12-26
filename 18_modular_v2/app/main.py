@@ -22,7 +22,10 @@ app.include_router(authors_router)
 app.include_router(documents_router)
 
 
-# When any service raises NotFoundError, FastAPI runs this function
+# When any service raises NotFoundError, FastAPI runs this function.
+# It does not run for every 404. There are two kinds:
+#   /documents/999 -> the route exists, the document doesn't -> this function answers
+#   /banana        -> no route has that path -> FastAPI answers {"detail": "Not Found"}
 @app.exception_handler(NotFoundError)
 def handle_not_found(request: Request, error: NotFoundError):
     return JSONResponse(status_code=404, content={"detail": str(error)})

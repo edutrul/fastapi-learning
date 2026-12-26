@@ -4,17 +4,17 @@ from .schemas import Author, AuthorCreate
 
 
 class AuthorService:
-    def __init__(self, repository: AuthorRepository):
-        self.repository = repository
+    def __init__(self, author_repository: AuthorRepository):
+        self.author_repository = author_repository
 
     def create(self, data: AuthorCreate) -> Author:
-        return self.repository.add(data)
+        return self.author_repository.add(data)
 
     def get(self, author_id: int) -> Author:
-        author = self.repository.get(author_id)
+        author = self.author_repository.get(author_id)
         if author is None:
             raise NotFoundError("Author not found")
         return author
 
     def get_all(self) -> list[Author]:
-        return self.repository.get_all()
+        return self.author_repository.get_all()

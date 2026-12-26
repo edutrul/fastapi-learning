@@ -56,3 +56,9 @@ Content-Type: application/json
 
 ### 11. List -> 200
 GET http://127.0.0.1:8001/documents
+
+### 12. The route exists but the document doesn't: our handler answers -> 404
+GET http://127.0.0.1:8001/documents/999
+
+### 13. The route doesn't exist: FastAPI answers, our handler never runs -> 404
+GET http://127.0.0.1:8001/banana
