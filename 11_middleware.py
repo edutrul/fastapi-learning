@@ -21,7 +21,7 @@ async def log_requests(request: Request, call_next):
     # After the endpoint
     ms = (time.perf_counter() - start) * 1000
     response.headers["X-Request-ID"] = request_id
-    print(f"[{request_id}] {request.method} {request.url.path} -> {response.status_code} in {ms:.1f} ms")
+    print(f"LOG REQUEST HERE...: [{request_id}] {request.method} {request.url.path} -> {response.status_code} in {ms:.1f} ms")
     return response
 
 
