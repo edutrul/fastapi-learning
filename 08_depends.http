@@ -9,6 +9,7 @@ GET http://127.0.0.1:8001/me
 
 ### 4. With user -> 200
 GET http://127.0.0.1:8001/me
+X-User: luis
 
 ### 5. Not an admin -> 403
 GET http://127.0.0.1:8001/admin

@@ -22,6 +22,7 @@ Levels 12 and 13 need PostgreSQL: `docker compose up -d --wait`
 
 | Level | Topic | File |
 |---|---|---|
+| 00 | Python basics: `Annotated` and `yield` | `00_annotated.py`, `00_annotated_v2.py`, `00_yield.py` |
 | 00 | Pydantic without FastAPI | `00_pydantic_basics.py`, `00_pydantic_forbid.py` |
 | 01 | FastAPI and ASGI basics | `01_hello_world.py`, `01_4_asgi.py` |
 | 02 | Endpoints and HTTP methods | `02_http_methods.py`, `02_http_methods_v2.py` |
