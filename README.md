@@ -41,7 +41,7 @@ Levels 12 and 13 need PostgreSQL: `docker compose up -d --wait`
 | 15 | Background tasks | `15_background_tasks.py` |
 | 16 | Streaming and Server-Sent Events | `16_streaming_sse.py` |
 | 17 | Testing with pytest and HTTPX | `17_testing.py` |
-| 18 | Modular architecture | `18_modular/` |
+| 18 | Modular architecture | `18_modular/`, `18_modular_v2/` |
 | 19 | LangGraph | `19_langgraph.py` |
 | 20 | Agentic RAG API | `20_agentic_rag.py` |
 
