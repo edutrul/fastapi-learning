@@ -1,0 +1,14 @@
+### 1. BAD: run this and quickly run 5. Ping waits, and the Run panel shows a warning -> 200
+GET http://127.0.0.1:8001/bad-sleep
+
+### 2. GOOD: run this and quickly run 5. Ping answers right away, no warning -> 200
+GET http://127.0.0.1:8001/good-sleep
+
+### 3. BAD: heavy calculation, the same problem as 1 -> 200
+GET http://127.0.0.1:8001/bad-heavy
+
+### 4. BETTER: same calculation in another thread, ping waits much less -> 200
+GET http://127.0.0.1:8001/good-heavy
+
+### 5. Ping -> 200
+GET http://127.0.0.1:8001/ping
