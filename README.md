@@ -16,7 +16,7 @@ Each request says which status code to expect. PyCharm also shows a run button f
 
 The `00_*` files are plain Python: `uv run python 00_pydantic_basics.py`
 
-Levels 12, 13 and 18 v3 need PostgreSQL: `docker compose up -d --wait`
+Levels 12, 13, 18 v3 and 18 v4 need PostgreSQL: `docker compose up -d --wait`
 
 ## Levels
 
@@ -41,7 +41,7 @@ Levels 12, 13 and 18 v3 need PostgreSQL: `docker compose up -d --wait`
 | 15 | Background tasks | `15_background_tasks.py` |
 | 16 | Streaming and Server-Sent Events | `16_streaming_sse.py` |
 | 17 | Testing with pytest and HTTPX | `17_testing.py` |
-| 18 | Modular architecture | `18_modular/`, `18_modular_v2/`, `18_modular_v3/` (PostgreSQL + SQLAlchemy) |
+| 18 | Modular architecture | `18_modular/`, `18_modular_v2/`, `18_modular_v3/` (PostgreSQL + SQLAlchemy), `18_modular_v4/` (SQLModel) |
 | 19 | LangGraph | `19_langgraph.py` |
 | 20 | Agentic RAG API | `20_agentic_rag.py` |
 

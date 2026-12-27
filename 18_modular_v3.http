@@ -14,7 +14,7 @@ Content-Type: application/json
 POST http://127.0.0.1:8001/documents
 Content-Type: application/json
 
-{"title": "Second doc", "content": "Hello", "author_id": {{author_id}}}
+{"title": "First doc", "content": "Hello", "author_id": {{author_id}}}
 
 > {% client.global.set("doc_id", response.body.id) %}
 
