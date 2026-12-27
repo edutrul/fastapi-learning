@@ -10,7 +10,7 @@ class AuthorRepository:
         self._authors[author.id] = author
         return author
 
-    def get(self, author_id: int) -> Author | None:
+    def get_author(self, author_id: int) -> Author | None:
         return self._authors.get(author_id)
 
     def get_all(self) -> list[Author]:

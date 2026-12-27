@@ -34,7 +34,7 @@ def get_documents(document_service: DocumentServiceDep) -> list[Document]:
 
 @router.get("/{doc_id}")
 def get_document(doc_id: int, document_service: DocumentServiceDep) -> Document:
-    return document_service.get(doc_id)
+    return document_service.get_document(doc_id)
 
 
 # PUT replaces the whole document

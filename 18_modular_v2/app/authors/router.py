@@ -31,4 +31,4 @@ def get_authors(author_service: AuthorServiceDep) -> list[Author]:
 
 @router.get("/{author_id}")
 def get_author(author_id: int, author_service: AuthorServiceDep) -> Author:
-    return author_service.get(author_id)
+    return author_service.get_author(author_id)

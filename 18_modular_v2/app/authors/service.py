@@ -10,8 +10,8 @@ class AuthorService:
     def create(self, data: AuthorCreate) -> Author:
         return self.author_repository.add(data)
 
-    def get(self, author_id: int) -> Author:
-        author = self.author_repository.get(author_id)
+    def get_author(self, author_id: int) -> Author:
+        author = self.author_repository.get_author(author_id)
         if author is None:
             raise NotFoundError("Author not found")
         return author

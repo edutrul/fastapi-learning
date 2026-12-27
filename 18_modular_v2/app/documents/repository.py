@@ -19,7 +19,7 @@ class DocumentRepository:
         self._documents[document.id] = document
         return document
 
-    def get(self, doc_id: int) -> Document | None:
+    def get_document(self, doc_id: int) -> Document | None:
         return self._documents.get(doc_id)
 
     def get_all(self) -> list[Document]:
