@@ -2,6 +2,13 @@
 
 Small, complete FastAPI examples, one topic per file. No AI API key needed.
 
+## Diagrams
+
+- [Atlas](docs/README.md): the whole course in a few drawings
+- [Details](docs/details.md): one drawing for each important idea
+- [If you come from Java](docs/from-java.md): Spring Boot and Hibernate
+- [If you come from Drupal](docs/from-drupal.md): routes, services, hooks and entities
+
 ## Run a level
 
 You need [uv](https://docs.astral.sh/uv/). Then:
