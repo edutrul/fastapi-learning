@@ -1,4 +1,4 @@
-### Run them in order. Restart the server to start again from zero.
+# Run them in order. Restart the server to start again from zero.
 
 ### 1. Create an author -> 201
 POST http://127.0.0.1:8001/authors

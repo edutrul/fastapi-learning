@@ -1,4 +1,4 @@
-# PostgreSQL for levels 12 and 13. Local learning only: don't reuse this password.
+# PostgreSQL for levels 12, 13 and 18 v3. Local learning only: don't reuse this password.
 # Start:  docker compose up -d --wait
 # Stop:   docker compose down        (add -v to also delete the data)
 name: fastapi-learning

@@ -1,0 +1,75 @@
+# First time:  docker compose up -d --wait
+#              uv run alembic -c 18_modular_v3/alembic.ini upgrade head
+# Run them in order, and look at the SQL in the PyCharm console.
+
+### 1. Create an author, PyCharm saves the id for the next requests -> 201
+POST http://127.0.0.1:8001/authors
+Content-Type: application/json
+
+{"name": "Ana"}
+
+> {% client.global.set("author_id", response.body.id) %}
+
+### 2. Create a document -> 201
+POST http://127.0.0.1:8001/documents
+Content-Type: application/json
+
+{"title": "Second doc", "content": "Hello", "author_id": {{author_id}}}
+
+> {% client.global.set("doc_id", response.body.id) %}
+
+### 3. Get it, the author comes too: one LEFT JOIN -> 200
+GET http://127.0.0.1:8001/documents/{{doc_id}}
+
+### 4. The author does not exist -> 404
+POST http://127.0.0.1:8001/documents
+Content-Type: application/json
+
+{"title": "Another doc", "author_id": 999999}
+
+### 5. Same title -> 409
+POST http://127.0.0.1:8001/documents
+Content-Type: application/json
+
+{"title": "FIRST doc", "author_id": {{author_id}}}
+
+### 6. PATCH: only the title changes, content is still "Hello" -> 200
+PATCH http://127.0.0.1:8001/documents/{{doc_id}}
+Content-Type: application/json
+
+{"title": "Patched doc"}
+
+### 7. PUT: replaces everything, content is now "" -> 200
+PUT http://127.0.0.1:8001/documents/{{doc_id}}
+Content-Type: application/json
+
+{"title": "Replaced doc", "author_id": {{author_id}}}
+
+### 8. List. Now restart the server and run this again: the data is still there! -> 200
+GET http://127.0.0.1:8001/documents
+
+### 9. DELETE -> 204
+DELETE http://127.0.0.1:8001/documents/{{doc_id}}
+
+### 10. It is gone -> 404
+GET http://127.0.0.1:8001/documents/{{doc_id}}
+
+### 11. List the authors -> 200
+GET http://127.0.0.1:8001/authors
+
+### 12. Get one author -> 200
+GET http://127.0.0.1:8001/authors/{{author_id}}
+
+### 13. Create a document without author -> 201
+POST http://127.0.0.1:8001/documents
+Content-Type: application/json
+
+{"title": "Doc without author"}
+
+> {% client.global.set("no_author_id", response.body.id) %}
+
+### 14. Get it: the same request as 3, but author is null -> 200
+GET http://127.0.0.1:8001/documents/{{no_author_id}}
+
+### 15. Delete it -> 204
+DELETE http://127.0.0.1:8001/documents/{{no_author_id}}
