@@ -1,0 +1,23 @@
+### 1. scalar: count -> 200
+GET http://127.0.0.1:8001/nodes/count
+
+### 2. scalars: one column -> 200
+GET http://127.0.0.1:8001/nodes/titles
+
+### 3. execute: several columns -> 200
+GET http://127.0.0.1:8001/nodes/types
+
+### 4. execute with raw SQL -> 200
+GET http://127.0.0.1:8001/nodes/raw?type=page
+
+### 5. get by id -> 200
+GET http://127.0.0.1:8001/nodes/1
+
+### 6. get, does not exist -> 404
+GET http://127.0.0.1:8001/nodes/999
+
+### 7. scalar: first match -> 200
+GET http://127.0.0.1:8001/nodes?title=World
+
+### 8. scalar returns None -> 404
+GET http://127.0.0.1:8001/nodes?title=Nothing
