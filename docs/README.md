@@ -1,3 +1,5 @@
+[← Back to the course](../README.md)
+
 # Atlas
 
 The whole course in a few drawings. Start here, then go to the page you need:

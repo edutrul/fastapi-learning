@@ -1,3 +1,5 @@
+[← Back to the course](../README.md) · [Atlas](README.md)
+
 # Details
 
 One drawing for each important idea. The big picture is in the [Atlas](README.md).
