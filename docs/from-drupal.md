@@ -1,3 +1,5 @@
+[← Back to the course](../README.md) · [Atlas](README.md) · [Details](details.md)
+
 # If you come from Drupal
 
 For people who know modern Drupal: routes, services, hooks and entities.
