@@ -24,6 +24,10 @@ DocumentServiceDep = Annotated[DocumentService, Depends(get_document_service)]
 
 @router.post("", status_code=201)
 def create_document(data: DocumentCreate, document_service: DocumentServiceDep) -> Document:
+    print("data", data)
+    print("document_service", document_service)
+    print("document_service.author_service", document_service.author_service)
+    print("document_service.author_service.get_all()", document_service.author_service.get_all())
     return document_service.create(data)
 
 

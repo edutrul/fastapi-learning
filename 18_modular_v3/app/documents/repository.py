@@ -29,6 +29,8 @@ class DocumentRepository:
     def get_document(self, doc_id: int) -> Document | None:
         # Brings the author too, if it has one (see lazy="joined" in models.py)
         row = self.session.get(DocumentTable, doc_id)
+        print("get_document row: ", row)
+        print("get_document row: ", row.__repr__())
         return Document.model_validate(row) if row else None
 
     def get_all(self) -> list[Document]:

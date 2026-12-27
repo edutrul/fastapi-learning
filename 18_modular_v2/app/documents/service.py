@@ -45,6 +45,8 @@ class DocumentService:
 
     # Written once, used by POST, PUT and PATCH
     def _check_rules(self, data: DocumentCreate, doc_id: int | None = None) -> None:
+        print("data..:", data)
+        print("self.author_service.get_all", self.author_service.get_all())
         self.author_service.get_author(data.author_id)  # raises NotFoundError if it doesn't exist
         for other in self.document_repository.get_all():
             # A document can keep its own title, so skip itself
